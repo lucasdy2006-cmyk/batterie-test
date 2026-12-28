@@ -1,4 +1,4 @@
-# Batterie (Testversion)
+# Lowkey (Testversion)
 
 Eine Web-App für tägliche Ziele: Jeder Tag ist eine Batterie, die sich mit erledigten Aufgaben auflädt.
 
