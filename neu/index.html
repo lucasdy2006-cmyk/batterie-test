@@ -165,6 +165,7 @@ dialog[open]{animation:auf .5s cubic-bezier(.16,1.15,.3,1)}@keyframes auf{from{t
 /* Start */
 .start0>div:nth-child(2){margin:60px 0 auto!important}.start0 p{margin-bottom:0!important}.start0 .unten,.start0 .unten small,.start0 .unten .link{color:#0A0A0A}.start0 .unten .pill:not(.weiss){border-color:#0A0A0A;background:none!important;color:#0A0A0A}.start0 .weiss{background:#0A0A0A;color:#fff}
 main{overflow-x:hidden}
+@media(max-height:620px){.start0>div:nth-child(2){margin-top:22px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 main{padding-top:22px}.voll main{padding-top:0}
 #nav{margin-bottom:max(12px,calc(env(safe-area-inset-bottom) - 8px))}.szene{padding-bottom:calc(26px + env(safe-area-inset-bottom))}dialog{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
@@ -303,6 +304,10 @@ function auftritt(alt,neu){clearTimeout(auftritt.t);auftritt.t=setTimeout(()=>ap
  l.slice(0,12).forEach((e,i)=>e.animate([{opacity:0,transform:`translate(${dir*46}px,${dir?0:34}px)`},{opacity:1,transform:'none'}],{duration:560,delay:40+i*50,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}));
  m.querySelector('header h2')?.animate([{transform:'translateY(18px)',opacity:0},{transform:'none',opacity:1}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'});
  if(a>=0&&b>=0&&a!==b){const k=$('#nav').children,o={duration:420,easing:'cubic-bezier(.3,1.3,.5,1)'};k[b].animate([{flexGrow:1},{flexGrow:2.5}],o);k[a].animate([{flexGrow:2.5},{flexGrow:1}],o)}}
+
+// Startbild: Die Welle bleibt immer zwischen Text und Knöpfen
+function pegel(){const c=$('.start0 canvas'),p=$('.start0 p'),u=$('.start0 .unten');if(!c||!p||!u)return;const y=e=>{let n=0;for(;e;e=e.offsetParent)n+=e.offsetTop;return n},q=c.closest('.start0'),oben=y(q)+(c.offsetTop||0),a=y(p)+p.offsetHeight,z=y(u),f=FL.get(c)||flNeu(c),v=1-(a+(z-a)*.5-oben)/c.offsetHeight;if(f.auf&&!ruhig)f.auf=v;else f.lv=v;flSuch()}
+addEventListener('resize',pegel);document.fonts?.ready.then(pegel);
 
 /* Zeichnungen */
 const kalt=()=>flu('kalt',.5,'#1FD67B'),heiss=()=>flu('heiss',S.v==='heute'?1:.42,'#8E1B10');
@@ -539,7 +544,7 @@ function behalt(f){const alt=['o-ziel','o-sport','p-t','o-lock','o-soc'].map(i=>
 function neu(){const a=document.activeElement,q=a?.id?'#'+a.id:a?.dataset?.do?`[data-do="${a.dataset.do}"]${a.dataset.w!==undefined?`[data-w="${CSS.escape(a.dataset.w)}"]`:''}${a.dataset.k!==undefined?`[data-k="${CSS.escape(a.dataset.k)}"]`:''}`:'',c=d.open?d:m,y=c.scrollTop;behalt(()=>{if(d.open&&ed)d.innerHTML=ED[ed]();else V[S.v]()});c.scrollTop=y;if(q)c.querySelector(q)?.focus({preventScroll:true})}
 
 /* Onboarding */
-function start0(){m.innerHTML=`<div class="szene start0" style="text-align:center">${kalt()}<div style="margin:auto 0"><h1>Jeder Tag ist<br>eine Batterie.</h1><p style="font-size:18px;margin:14px auto 40px;max-width:290px">Jede Aufgabe lädt sie auf. Unter 60 % gehen deine Apps zu.</p></div><div class="unten">${handy&&!installiert()?'<button class="pill weiss" data-do="install">Auf den Home-Bildschirm holen</button><button class="pill" style="background:#000a" data-do="weiter">Erst mal im Browser testen</button>':'<button class="pill weiss" data-do="weiter">Einrichten</button>'}<button class="link" style="margin:0 auto" data-do="datenrein">Ich habe schon Daten</button><small>Testversion. Alles bleibt auf deinem Handy, es wird noch nichts gesperrt.</small></div></div>`;zeigt=0;mal(0);lauf(78)}
+function start0(){m.innerHTML=`<div class="szene start0" style="text-align:center">${kalt()}<div style="margin:auto 0"><h1>Du weißt, was<br>zu tun ist.<br>Du tust es<br>nur nicht.</h1><p style="font-size:18px;margin:14px auto 40px;max-width:290px">Ab heute zählt jede Aufgabe. Keine Ausreden.</p></div><div class="unten">${handy&&!installiert()?'<button class="pill weiss" data-do="install">Auf den Home-Bildschirm holen</button><button class="pill" style="background:#000a" data-do="weiter">Erst mal im Browser testen</button>':'<button class="pill weiss" data-do="weiter">Einrichten</button>'}<button class="link" style="margin:0 auto" data-do="datenrein">Ich habe schon Daten</button><small>Testversion. Alles bleibt auf deinem Handy, es wird noch nichts gesperrt.</small></div></div>`;zeigt=0;mal(0);lauf(78);pegel()}
 function schritt(t,s,inhalt,ok=true,knopf='Weiter'){m.innerHTML=`<div class="szene"><div class="row"><button class="pill" data-do="zurueck">Zurück</button><div class="fort" role="progressbar" aria-label="Fortschritt" aria-valuenow="${S.step}" aria-valuemax="${FR().length}"><i style="width:${S.step/FR().length*100}%"></i></div></div><div style="margin:30px 0 24px"><h1>${t}</h1>${s?`<p class="sub" style="margin-top:10px">${s}</p>`:''}</div><div class="stack">${inhalt}</div><div class="unten" style="padding-top:26px">${knopf?`<button class="pill main" id="wt" data-do="weiter" ${ok?'':'disabled'}>${knopf}</button>`:''}</div></div>`}
 const wahl=(k,l)=>l.map(([v,t,s])=>`<button class="wahl" data-do="set" data-k="${k}" data-w="${v}" aria-pressed="${S[k]===v}">${t}${s?`<small>${s}</small>`:''}</button>`).join('');
 // Sparen läuft monatlich und bekommt nur dann ein tägliches To-do, wenn es sonst keins gäbe.
